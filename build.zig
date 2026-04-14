@@ -141,7 +141,8 @@ pub fn build(b: *std.Build) void {
         "xstrndup.c",
         "xmalloc.c",
         "next_prime.c",
-        "crc32.c",
+        // crc32.c is #included by libelf/libelf_crc32.c (renamed to __libelf_crc32)
+        // so it must NOT be compiled separately to avoid symbol conflicts with zlib.
         "crc32_file.c",
         "eu-search.c",
         "color.c",
